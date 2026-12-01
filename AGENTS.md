@@ -1,56 +1,62 @@
-# AGENTS.md — Hướng dẫn cộng tác dự án
+# AGENTS.md — Hướng dẫn cộng tác
 
-## Mục tiêu dự án
+## Mục tiêu
 
-Dự án học thuật xây dựng mô hình đánh giá rủi ro tín dụng, dùng tối thiểu hai bộ dữ liệu và yêu cầu phân tích kết quả, lỗi mô hình. Đây là codebase phục vụ môn Học máy; không dùng đầu ra để ra quyết định tín dụng thực tế.
+Dự án học thuật (Nhóm 14, môn Học máy): xây dựng và so sánh mô hình đánh giá rủi ro tín dụng trên **ít nhất hai bộ dữ liệu**, phân tích kết quả và lỗi. Không dùng đầu ra để ra quyết định tín dụng thực tế.
 
-## Cấu trúc mã nguồn
+## Cấu trúc
 
-- `src/data/`: tải, đọc và tiền xử lý dữ liệu.
-- `src/features/`: tạo và lựa chọn đặc trưng.
-- `src/models/`: huấn luyện và suy luận.
-- `src/evaluation/`: metric và phân tích lỗi.
-- `src/visualization/`: biểu đồ EDA và đánh giá.
-- `configs/`: cấu hình YAML.
-- `notebooks/`: EDA, modeling và evaluation theo thứ tự.
-- `tests/`: kiểm thử tự động.
-- `reports/`: báo cáo và biểu đồ sinh ra.
+```text
+notebooks/    # toàn bộ mã nguồn, chạy theo thứ tự 01 → 06
+data/raw/     # dữ liệu nguồn (không commit)
+data/processed/  # artifact .joblib (không commit)
+models/       # mô hình, registry, scorecard (không commit)
+reports/      # CSV, JSON, hình và report.md sinh ra (không commit)
+requirements.txt
+README.md
+AGENTS.md
+```
 
-## Quy tắc làm việc với dữ liệu và ML
+## Quy ước notebook
 
-- Không commit dữ liệu thô/đã xử lý, mô hình sinh ra, credentials hoặc file môi trường.
-- Giữ riêng từng bộ dữ liệu trong huấn luyện và đánh giá; không gộp nhãn/đặc trưng khác định nghĩa thành một tập chung nếu chưa có thiết kế và lý do rõ ràng.
-- Chia train/test trước khi fit các phép biến đổi học tham số. Fit imputer, encoder, scaler, chọn đặc trưng và ngưỡng chỉ trên train; resampling chỉ áp dụng trong train/fold train. Giữ nguyên phân bố test.
-- Không dùng test set để chọn mô hình, tuning siêu tham số hoặc chọn ngưỡng.
-- Với phân lớp mất cân bằng, báo cáo metric phù hợp (ví dụ Recall, Precision, F1, ROC-AUC, Average Precision) và confusion matrix; giải thích chi phí FP/FN.
-- Phân biệt rõ kết quả dữ liệu thật với dữ liệu tổng hợp. Ghi nguồn và giới hạn sử dụng của dữ liệu.
-- SHAP là công cụ giải thích, không phải bằng chứng về tính công bằng hoặc quan hệ nhân quả.
+- **Mọi mã nguồn nằm trong notebooks.** Không tạo package `src/`, script `.py`, `main.py` hay test tự động.
+- Logic dùng chung được lặp lại trong cell hoặc truyền qua artifact `.joblib`; không import giữa các notebook.
+- Đường dẫn phải hoạt động khi mở notebook từ thư mục gốc hoặc `notebooks/` (dùng `Path.cwd()` và lùi về gốc nếu cần).
+- Cố định `random_state = 42`; ghi rõ tham số quan trọng trong markdown hoặc registry.
+- Notebook sau chỉ đọc artifact do notebook trước lưu; không tính lại từ dữ liệu thô nếu không cần.
+- Không để output quá lớn trong notebook; biểu đồ lưu vào `reports/figures/`.
 
-## Quy ước mã nguồn
+## Dữ liệu và ML
 
-- Dùng Python, theo phong cách và tên biến nhất quán với mã hiện có.
-- Ưu tiên hàm nhỏ có kiểu dữ liệu/giá trị đầu vào rõ ràng; ghi docstring khi cần giải thích mục đích hoặc tham số không hiển nhiên.
-- Đọc cấu hình từ `configs/config.yaml` thay vì rải tham số cố định trong pipeline.
-- Không thêm dependency nếu thư viện chuẩn hoặc dependency hiện có đáp ứng được.
-- Cập nhật test và README khi thay đổi hành vi, giao diện lệnh hoặc cách thiết lập dự án.
+- Giữ hai bộ dữ liệu **riêng**; không gộp nhãn/đặc trưng khác định nghĩa.
+- Chia stratified train/test trước khi fit mọi phép biến đổi học tham số; test chỉ dùng để đánh giá cuối.
+- Imputer, winsorization, encoder, scaler, chọn đặc trưng, WoE/IV và ngưỡng chỉ fit trên train hoặc fold train.
+- Resampling (SMOTE/undersampling) chỉ trên train; không thay đổi phân bố test.
+- Không dùng test để chọn mô hình, tuning siêu tham số hoặc chọn ngưỡng.
+- Với mất cân bằng, báo cáo Recall, Precision, F1, ROC-AUC, PR-AUC, Gini, KS và confusion matrix; giải thích chi phí FP/FN.
+- Phân biệt dữ liệu thật với dữ liệu tổng hợp; ghi nguồn và giới hạn sử dụng.
+- SHAP/LIME là công cụ giải thích, không phải bằng chứng nhân quả hoặc công bằng.
+
+## Đầu ra và Git
+
+- Không commit `data/raw`, `data/processed`, `models`, `reports/figures`, file CSV/JSON/MD sinh ra, credentials hoặc file môi trường.
+- Chỉ commit notebook, `README.md`, `AGENTS.md`, `requirements.txt` và file `.gitkeep`.
 
 ## Kiểm tra trước khi gửi thay đổi
 
-Chạy các kiểm tra phù hợp với thay đổi:
+Chạy notebook liên quan từ trên xuống dưới, hoặc:
 
 ```bash
-python -m compileall -q main.py src tests
-pytest -q
- git diff --check
+jupyter nbconvert --to notebook --execute notebooks/<ten>.ipynb --inplace
+git diff --check
 ```
 
-Nếu thiếu dependency hoặc dữ liệu để chạy một kiểm tra, ghi rõ lệnh chưa chạy được và nguyên nhân trong PR; không mô tả kiểm tra chưa chạy là thành công.
+Nếu thiếu dependency hoặc dữ liệu (đặc biệt `cs-training.csv` của Kaggle), ghi rõ lệnh chưa chạy được và nguyên nhân; không mô tả kiểm tra chưa chạy là thành công.
 
 ## Git workflow
 
-- Không commit trực tiếp lên `main`; tạo nhánh `feat/<ten>`, `fix/<ten>`, `docs/<ten>` hoặc `test/<ten>` từ `main` đã cập nhật.
-- Commit theo Conventional Commits, ví dụ `docs: add contributor guidance`.
-- Mỗi PR nên có mục tiêu, thay đổi chính, kiểm tra đã chạy và giới hạn còn lại.
-- Yêu cầu ít nhất một thành viên review trước khi merge; xử lý góp ý và kiểm tra lại.
-- Không force-push nhánh dùng chung nếu chưa thống nhất.
-- Xóa nhánh sau khi merge nếu nhóm không cần giữ.
+- Không commit trực tiếp lên `main`; tạo nhánh `feat/<ten>`, `fix/<ten>`, `docs/<ten>` hoặc `test/<ten>` từ `main` mới nhất.
+- Commit theo Conventional Commits, ví dụ `docs: reorganize notebooks`.
+- Mỗi PR nêu mục tiêu, thay đổi chính, kiểm tra đã chạy và giới hạn còn lại.
+- Cần ít nhất một thành viên review trước khi merge; xử lý góp ý rồi kiểm tra lại.
+- Không force-push nhánh dùng chung nếu chưa thống nhất; xóa nhánh sau khi merge nếu không cần giữ.

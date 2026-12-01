@@ -1,69 +1,43 @@
-# =============================================================================
-# .gitignore - Dự án Machine Learning Python
-# =============================================================================
-
-# --- Python ---
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-*.egg
 *.egg-info/
-dist/
 build/
-.eggs/
-
-# --- Virtual Environment ---
-venv/
-env/
-.env/
+dist/
 .venv/
+venv/
 
-# --- IDE ---
+# IDE / OS
 .vscode/
 .idea/
+.DS_Store
 *.swp
-*.swo
-*~
-.project
-.settings/
 
-# --- Jupyter ---
+# Jupyter
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# --- Dữ liệu (file lớn) ---
-data/raw/*.csv
-data/raw/*.data
-data/raw/*.doc
-data/raw/*.zip
-data/processed/*.csv
-data/external/
+# Data (không commit dữ liệu thô hoặc đã xử lý)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 
-# --- Mô hình đã train ---
-models/*.joblib
-models/*.pkl
-models/*.h5
+# Mô hình và artifact sinh ra
+models/*
+!models/.gitkeep
 
-# --- Báo cáo và hình ảnh tạo tự động ---
-reports/figures/*.png
-reports/figures/*.jpg
-reports/figures/*.svg
-reports/*.txt
+# Báo cáo và hình ảnh sinh ra
+reports/figures/*
+!reports/figures/.gitkeep
 reports/*.csv
+reports/*.json
+reports/*.md
 
-# --- OS ---
-.DS_Store
-Thumbs.db
-
-# --- Logs ---
+# Logs
 *.log
 logs/
 
-# --- Claude Code ---
+# Claude Code
 .claude/
 skills-lock.json
-
-# --- Misc ---
-*.bak
-*.tmp
