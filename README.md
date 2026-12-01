@@ -65,8 +65,11 @@ python -m venv .venv
 source .venv/bin/activate       # Linux/macOS
 # .venv\Scripts\activate      # Windows
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m ipykernel install --user --name credit-risk-prediction --display-name "Python (credit-risk-prediction)"
 ```
+
+Trong VS Code, chọn kernel **Python (credit-risk-prediction)** cho notebook (hoặc chọn interpreter `.venv`). Không chọn Python hệ thống nếu các dependency được cài trong `.venv`. Dự án khuyến nghị Python 3.10/3.11; nếu chưa có `venv`/`pip` trên Linux, cài gói hỗ trợ tương ứng với phiên bản Python của hệ điều hành trước khi tạo môi trường.
 
 Nếu chỉ cần tải German Credit, chạy:
 
