@@ -69,3 +69,9 @@ Các file trên đều nằm trong `.gitignore`.
 - Báo cáo metric phù hợp với mất cân bằng: Recall, Precision, F1, ROC-AUC, PR-AUC, Gini, KS, confusion matrix; giải thích chi phí FP/FN.
 - SHAP/LIME là công cụ giải thích, không phải bằng chứng nhân quả hay công bằng.
 
+## Notebook tái tạo dữ liệu Kaggle
+
+- [Give Me Some Credit](notebooks/02a_GiveMeSomeCredit_Preprocessing.ipynb) đọc `data/raw/give_me_some_credit/`.
+- [Home Credit Default Risk](notebooks/02b_HomeCredit_Preprocessing.ipynb) đọc `data/raw/home_credit_default_risk/` và tổng hợp các bảng lịch sử.
+
+Mỗi notebook ghi bản numeric, WoE và đặc trưng trước khi fit vào thư mục riêng trong `data/processed/`. Các bộ CSV dùng trực tiếp qua ví dụ `load_split` trong notebook tương ứng. Chuỗi notebook 01–06 tiếp tục dùng định dạng artifact Joblib được mô tả ở mục Đầu ra.
