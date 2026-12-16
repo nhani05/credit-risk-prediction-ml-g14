@@ -26,6 +26,7 @@ data/processed/*
 # Mô hình và artifact sinh ra
 models/*
 !models/.gitkeep
+!models/lightgbm/.gitkeep
 
 # Báo cáo và hình ảnh sinh ra
 reports/figures/*
@@ -33,6 +34,8 @@ reports/figures/*
 reports/*.csv
 reports/*.json
 reports/*.md
+reports/lightgbm/
+!rpeports/lightgbm/.gitkeep
 
 # Logs
 *.log
