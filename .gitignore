@@ -41,3 +41,9 @@ logs/
 # Claude Code
 .claude/
 skills-lock.json
+
+# Kết quả thực nghiệm notebook 05
+reports/advanced/
+
+# Dashboard data generated from local experiment results
+dashboard/data/
