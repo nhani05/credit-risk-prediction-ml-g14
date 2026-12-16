@@ -10,8 +10,8 @@ Dự án học thuật (Nhóm 14, môn Học máy): xây dựng và so sánh mô
 notebooks/    # toàn bộ mã nguồn, chạy theo thứ tự 01 → 06
 data/raw/     # dữ liệu nguồn (không commit)
 data/processed/  # artifact .joblib (không commit)
-models/       # mô hình, registry, scorecard (không commit)
-reports/      # CSV, JSON, hình và report.md sinh ra (không commit)
+models/       # mô hình, registry, scorecard (không commit mô hình .joblib)
+reports/      # CSV, JSON, hình và report.md (không commit hình vẽ figures/)
 requirements.txt
 README.md
 AGENTS.md
