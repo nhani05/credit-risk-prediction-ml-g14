@@ -43,3 +43,6 @@ logs/
 # Claude Code / AI Agents
 .claude/
 skills-lock.json
+
+# Dashboard data generated from local experiment results
+dashboard/data/
