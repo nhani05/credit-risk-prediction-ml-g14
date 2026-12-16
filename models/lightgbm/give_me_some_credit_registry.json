@@ -33,9 +33,7 @@
   "params": {
     "objective": "binary",
     "metric": [
-      "average_precision",
-      "auc",
-      "binary_logloss"
+      "average_precision"
     ],
     "boosting_type": "gbdt",
     "bagging_freq": 1,
@@ -43,6 +41,7 @@
     "seed": 42,
     "deterministic": true,
     "force_col_wise": true,
+    "feature_pre_filter": false,
     "verbose": -1,
     "learning_rate": 0.05,
     "num_leaves": 15,
@@ -52,8 +51,47 @@
     "lambda_l1": 0.5,
     "lambda_l2": 5.0
   },
-  "selected_threshold": 0.7046708373824123,
+  "train_class_weights": {
+    "0": 0.535810818856197,
+    "1": 7.4811305070656715
+  },
+  "prior_log_odds_shift": 2.636358047982503,
+  "selected_threshold": 0.14595097867849052,
   "cost_fn": 5.0,
   "cost_fp": 1.0,
-  "seed": 42
+  "seed": 42,
+  "validation_metrics": {
+    "default_0.5": {
+      "threshold": 0.5,
+      "roc_auc": 0.8630245497255912,
+      "pr_auc": 0.38848975916869355,
+      "gini": 0.7260490994511823,
+      "ks": 0.5677635617223198,
+      "log_loss": 0.17891741413569193,
+      "recall": 0.19042871385842472,
+      "precision": 0.5876923076923077,
+      "f1": 0.2876506024096386,
+      "tn": 27728,
+      "fp": 268,
+      "fn": 1624,
+      "tp": 382,
+      "cost_per_sample": 0.2795813612425838
+    },
+    "val_cost_optimal": {
+      "threshold": 0.14595097867849052,
+      "roc_auc": 0.8630245497255912,
+      "pr_auc": 0.38848975916869355,
+      "gini": 0.7260490994511823,
+      "ks": 0.5677635617223198,
+      "log_loss": 0.17891741413569193,
+      "recall": 0.5967098703888335,
+      "precision": 0.3421955403087479,
+      "f1": 0.43495639534883723,
+      "tn": 25695,
+      "fp": 2301,
+      "fn": 809,
+      "tp": 1197,
+      "cost_per_sample": 0.21151923205119658
+    }
+  }
 }
