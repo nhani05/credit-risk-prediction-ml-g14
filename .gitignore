@@ -22,8 +22,9 @@ Thumbs.db
 data/raw/*
 data/processed/*
 # Mô hình và artifact sinh ra
-# Mô hình và artifact sinh ra
+
 models/*
+!models/README.md
 !models/lightgbm/
 models/lightgbm/*
 !models/lightgbm/*_registry.json
