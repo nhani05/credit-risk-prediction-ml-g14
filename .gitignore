@@ -11,6 +11,7 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 *.swp
 
 # Jupyter
@@ -19,28 +20,25 @@ venv/
 
 # Data (không commit dữ liệu thô hoặc đã xử lý)
 data/raw/*
-!data/raw/.gitkeep
 data/processed/*
-!data/processed/.gitkeep
-
+# Mô hình và artifact sinh ra
 # Mô hình và artifact sinh ra
 models/*
-!models/.gitkeep
-!models/lightgbm/.gitkeep
+!models/lightgbm/
+models/lightgbm/*
+!models/lightgbm/*_registry.json
 
-# Báo cáo và hình ảnh sinh ra
-reports/figures/*
-!reports/figures/.gitkeep
-reports/*.csv
-reports/*.json
-reports/*.md
-reports/lightgbm/
-!rpeports/lightgbm/.gitkeep
+# reports -  Báo cáo và hình ảnh sinh ra
+reports/*
+!reports/README.md
+!reports/lightgbm/
+reports/lightgbm/*
+!reports/lightgbm/*.csv
 
 # Logs
 *.log
 logs/
 
-# Claude Code
+# Claude Code / AI Agents
 .claude/
 skills-lock.json
