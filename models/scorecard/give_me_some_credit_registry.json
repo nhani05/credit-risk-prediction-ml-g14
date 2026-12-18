@@ -2,21 +2,20 @@
   "model": "logistic_regression_woe",
   "dataset": "give_me_some_credit",
   "target": "SeriousDlqin2yrs",
-  "latest_development": {
-    "source": "models/development/give_me_some_credit_scorecard_meta.json",
-    "source_sha256": "d4afa787dd6809489bd5a264c436a8e68499d203a21233aa76b77f13fad91168",
-    "run_mode": "full",
-    "test_evaluated": false,
-    "feature_count": 6,
-    "selected_config": {
-      "iv_threshold": 0.08,
-      "C": 0.01,
-      "penalty": "l1",
-      "class_weight": "balanced"
-    },
-    "calibration": "isotonic",
-    "selected_threshold": 0.172
-  },
+  "status": "selected_on_validation",
+  "run_mode": "full",
+  "test_evaluated": false,
+  "source": "models/development/give_me_some_credit_scorecard_meta.json",
+  "source_sha256": "d4afa787dd6809489bd5a264c436a8e68499d203a21233aa76b77f13fad91168",
+  "metrics_source": "models/scorecard/give_me_some_credit_metrics.json",
+  "metrics_data_source": "reports/development_give_me_some_credit_scorecard_metrics.csv",
+  "cv_detail_source": "reports/development_give_me_some_credit_scorecard_cv_detail.csv",
+  "data_summary_source": "data/processed/give_me_some_credit/prepared/summary.json",
+  "seed": 42,
+  "train_rows": 89998,
+  "validation_rows": 30002,
+  "test_rows": 30000,
+  "competition_rows": 101503,
   "feature_count": 6,
   "feature_mapping": {
     "late_count_total_woe": "late_count_total",
@@ -26,23 +25,24 @@
     "age_woe": "age",
     "dti_proxy_woe": "dti_proxy"
   },
-  "train_rows": 89998,
-  "validation_rows": 30002,
-  "test_rows": 30000,
-  "competition_rows": 101503,
-  "data_summary_source": "data/processed/give_me_some_credit/prepared/summary.json",
-  "seed": 42,
-  "run_mode": "full",
-  "test_evaluated": true,
+  "selected_features": [
+    "late_count_total",
+    "credit_utilization",
+    "NumberOfTimes90DaysLate",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "age",
+    "dti_proxy"
+  ],
+  "sign_removed_features": [],
   "best_config": {
     "iv_threshold": 0.08,
     "C": 0.01,
     "penalty": "l1",
     "class_weight": "balanced",
-    "cv_roc_auc_mean": 0.8599933292512967,
-    "cv_roc_auc_std": 0.0056094052272206135,
-    "cv_pr_auc_mean": 0.39814556968025094,
-    "cv_features_mean": 6.0,
+    "cv_roc_auc_mean": 0.8575423293991188,
+    "cv_roc_auc_std": 0.004738435403321912,
+    "cv_pr_auc_mean": 0.38058758152073124,
+    "cv_features_mean": 5.4,
     "selection_rule": "one-standard-error"
   },
   "selected_config": {
@@ -65,77 +65,43 @@
     "0": 0.5358108188561971,
     "1": 7.481130507065669
   },
-  "selected_features": [
-    "late_count_total",
-    "credit_utilization",
-    "NumberOfTimes90DaysLate",
-    "NumberOfTime60-89DaysPastDueNotWorse",
-    "age",
-    "dti_proxy"
-  ],
-  "sign_removed_features": [],
   "calibration": "isotonic",
-  "selected_threshold": 0.163,
-  "cost_ratio_fn_fp": 5.0,
+  "selected_threshold": 0.17200000000000001,
+  "cost_ratio_fn_fp": 5,
   "cost_fn": 5,
   "cost_fp": 1,
   "validation_protocol": "out_of_fold_calibrated",
   "validation_metrics": {
     "val_cost_optimal": {
-      "roc_auc": 0.8538721864838403,
-      "pr_auc": 0.36410438452307575,
-      "gini": 0.7077443729676807,
-      "ks": 0.5518041888052089,
-      "brier": 0.05013314393750814,
-      "log_loss": 0.1827252257599336,
-      "ece_10": 0.0016609815322800817,
-      "threshold": 0.163,
-      "precision": 0.34046399517927084,
-      "recall": 0.5633100697906281,
-      "f1": 0.4244131455399061,
-      "specificity": 0.9218102586083726,
-      "approval_rate": 0.8893740417305513,
-      "tn": 25807,
-      "fp": 2189,
-      "fn": 876,
-      "tp": 1130,
-      "cost_per_sample": 0.2189520698620092
+      "roc_auc": 0.8533451118283953,
+      "pr_auc": 0.3494939690728891,
+      "gini": 0.7066902236567907,
+      "ks": 0.55704649873782,
+      "brier": 0.05028943972710707,
+      "log_loss": 0.18249861458695654,
+      "ece_10": 0.0021051943502668367,
+      "threshold": 0.17200000000000001,
+      "precision": 0.3386761650341348,
+      "recall": 0.5687936191425723,
+      "f1": 0.4245581395348837,
+      "specificity": 0.9204172024574939,
+      "approval_rate": 0.8877074861675889,
+      "tn": 25768,
+      "fp": 2228,
+      "fn": 865,
+      "tp": 1141,
+      "cost_per_sample": 0.2184187720818612
     }
   },
-  "test_metrics": {
-    "val_cost_optimal": {
-      "roc_auc": 0.8497006813204531,
-      "pr_auc": 0.35482867537803847,
-      "gini": 0.6994013626409061,
-      "ks": 0.5456602287815022,
-      "brier": 0.050536692906609684,
-      "log_loss": 0.1870277504027692,
-      "ece_10": 0.00389264260128482,
-      "threshold": 0.163,
-      "precision": 0.3430564362714014,
-      "recall": 0.5396508728179551,
-      "f1": 0.4194611358790463,
-      "specificity": 0.9259867833541704,
-      "approval_rate": 0.8948666666666667,
-      "tn": 25923,
-      "fp": 2072,
-      "fn": 923,
-      "tp": 1082,
-      "cost_per_sample": 0.2229
-    }
-  },
-  "metrics_source": "models/scorecard/give_me_some_credit_metrics.json",
   "scorecard": {
     "base_score": 600,
     "base_odds_good_bad": 50,
     "pdo": 20,
-    "base_points": 486.83002190117895
+    "base_points": 486.99199744343616
   },
   "versions": {
     "python": "3.14.3",
     "pandas": "3.1.2",
     "sklearn": "1.9.1"
-  },
-  "source": "models/give_me_some_credit_scorecard_meta.json",
-  "source_sha256": "f678c3378bfbc339b0e3d0a997084b19fa7959041cb3d0d3cf10056495fa17ba"
+  }
 }
