@@ -4,7 +4,7 @@
   "status": "selected_on_validation",
   "run_mode": "full",
   "test_evaluated": false,
-  "source": "reports/development_home_credit_default_risk_scorecard_metrics.csv",
+  "source": "reports/scorecard/development_home_credit_default_risk_scorecard_metrics.csv",
   "source_sha256": "615b3a31a638b1e896378f089b94290d97f8c03b7152044e58846a25e8ad52ec",
   "validation_protocol": "out_of_fold_calibrated",
   "cost_ratio_fn_fp": 5,

@@ -57,7 +57,7 @@ Xây dựng và so sánh các mô hình dự đoán rủi ro tín dụng trên *
 
 Notebook 05 tự huấn luyện LightGBM và TabNet cho từng bộ. TabNet mặc định dùng tối đa 20.000 dòng train và 64 đặc trưng để giới hạn tài nguyên. Tham số và ngưỡng được lưu cùng mô hình.
 
-Validation được chia thành các phần độc lập để dừng sớm TabNet, fit Platt và chọn ngưỡng theo chi phí giả định FN = 5 × FP. Test chỉ dùng đánh giá cuối. Xem `reports/advanced/metrics.csv` để so sánh ROC-AUC, PR-AUC, Brier, log loss, Gini, KS, precision, recall, F1 và ma trận nhầm lẫn. Báo cáo tiếng Việt ở `reports/advanced/bao_cao.md`, biểu đồ trong `reports/figures/advanced/`; mô hình trong `models/advanced/`.
+Validation được chia thành các phần độc lập để dừng sớm TabNet, fit Platt và chọn ngưỡng theo chi phí giả định FN = 5 × FP. Test chỉ dùng đánh giá cuối. Xem `reports/advanced/metrics.csv` để so sánh ROC-AUC, PR-AUC, Brier, log loss, Gini, KS, precision, recall, F1 và ma trận nhầm lẫn. Báo cáo tiếng Việt ở `reports/advanced/bao_cao.md`, biểu đồ trong `reports/advanced/figures/`; mô hình trong `models/advanced/`.
 
 SHAP giải thích log-odds của LightGBM gốc; đóng góp này không phân rã trực tiếp xác suất sau Platt. CSV giải thích từng hồ sơ test gồm ba yếu tố quan trọng nhất và kết quả phê duyệt giả lập. Kiểm toán công bằng mô tả tỷ lệ phê duyệt, TPR, FPR, precision và Brier theo nhóm dữ liệu hiện có; chênh lệch không chứng minh quan hệ nhân quả hoặc tuân thủ pháp lý. Giới tính, tuổi và điểm xếp hạng vùng chỉ có thể phân tích khi trường tương ứng tồn tại.
 
