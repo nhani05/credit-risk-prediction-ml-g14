@@ -23,9 +23,12 @@ Do dữ liệu mất cân bằng mạnh (~6,68% và ~8,07% nhãn dương), báo 
 
 ```text
 reports/
-├── figures/          # biểu đồ .png (ROC, PR, KS, confusion matrix, SHAP, calibration, fairness)
-├── <model>/          # báo cáo/ghi chú đánh giá riêng theo từng mô hình (vd: lightgbm/)
-├── *.csv             # bảng tổng hợp EDA, CV, tuning, evaluation, threshold, error groups, fairness
+├── eda/
+│   └── figures/      # biểu đồ phân tích khám phá dữ liệu (.png)
+├── <model>/          # kết quả theo từng mô hình (scorecard/, lightgbm/, advanced/)
+│   ├── figures/      # biểu đồ .png (ROC, PR, KS, confusion matrix, SHAP, calibration, fairness)
+│   ├── *.csv         # bảng tổng hợp CV, tuning, evaluation, threshold, scorecard, fairness
+│   └── *.md          # báo cáo/nhật ký đánh giá riêng theo từng mô hình
 └── report.md         # báo cáo tổng hợp cuối cùng
 ```
 
